@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0a0e" />
+    <meta
+      name="description"
+      content="Phil Huỳnh is an AI Engineer and Software Engineering student building conversational AI, AI agents, workflow automation, and full-stack software systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Phil Huỳnh — AI Engineer" />
+    <meta
+      property="og:description"
+      content="Turning business problems into reliable AI and software systems. Explore Phil Huỳnh's projects in AI agents, automation, and full-stack engineering."
+    />
+    <title>Phil Huỳnh — AI Engineer</title>
+    <script>
+      try {
+        var doc = document.documentElement;
+        doc.dataset.theme = localStorage.getItem('phil-theme') === 'light' ? 'light' : 'dark';
+        doc.lang = localStorage.getItem('phil-language') === 'en' ? 'en' : 'vi';
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Dancing+Script:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/entries/ai-engineer.tsx"></script>
+  </body>
+</html>
+
