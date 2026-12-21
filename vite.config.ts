@@ -4,7 +4,20 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   base: '/',
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'social-preview-origin',
+      transformIndexHtml: {
+        order: 'post',
+        handler(html) {
+          const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+          if (!host) return html;
+          return html.replace('property="og:image" content="/', 'property="og:image" content="https://' + host + '/');
+        },
+      },
+    },
+  ],
   build: {
     rollupOptions: {
       input: {
