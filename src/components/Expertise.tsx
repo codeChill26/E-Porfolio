@@ -1,3 +1,4 @@
+import { StableText } from './StableText';
 import { useEffect, useRef, useState } from 'react';
 import type { ExpertiseItem, Language, LocalizedText } from '../types/portfolio';
 import { PaintedHeading } from './PaintedHeading';
@@ -16,7 +17,6 @@ interface ExpertiseProps {
 }
 
 export function Expertise({ showAI, eyebrow, heading, items, language, t }: ExpertiseProps) {
-  const tagIndex = language === 'vi' ? 1 : 0;
   const skills = showAI ? AI_ENGINEER_TRACK.expertiseSection : { heading, items };
   const strip = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
@@ -42,8 +42,8 @@ export function Expertise({ showAI, eyebrow, heading, items, language, t }: Expe
   return (
     <section id="expertise" className="section" tabIndex={-1}>
       <Reveal className="shell">
-        <p className="eyebrow">{t(eyebrow)}</p>
-        <PaintedHeading accent={showAI ? 'AI' : t(['contribute', 'đóng góp'])}>{t(skills.heading)}</PaintedHeading>
+        <p className="eyebrow"><StableText language={language} labels={eyebrow} /></p>
+        <PaintedHeading language={language} labels={skills.heading} accent={showAI ? 'AI' : ['contribute', 'đóng góp']} />
         <nav className="skill-tabs" aria-label={t(['Skill sets', 'Nhóm kỹ năng'])}>
           <a href="#expertise" aria-current={!showAI ? 'location' : undefined}>Marketing</a>
           <a href="#ai-skills" aria-current={showAI ? 'location' : undefined}>AI Engineering</a>
@@ -52,22 +52,22 @@ export function Expertise({ showAI, eyebrow, heading, items, language, t }: Expe
           {skills.items.map((item) => (
             <article key={item.id} className="card">
               <SkillSticker id={item.id} />
-              <h3>{t(item.title)}</h3>
-              <p className="skill-state">{t(item.state)}</p>
+              <h3><StableText language={language} labels={item.title} /></h3>
+              <p className="skill-state"><StableText language={language} labels={item.state} /></p>
               <details>
-                <summary>{t(['How I use it', 'Cách mình áp dụng'])}</summary>
-                <p>{t(item.copy)}</p>
+                <summary><StableText language={language} labels={['How I use it', 'Cách mình áp dụng']} /></summary>
+                <p><StableText language={language} labels={item.copy} /></p>
               </details>
               <ul className="tags">
-                {item.tags[tagIndex].map((tag) => (
-                  <li key={tag}>{tag}</li>
+                {item.tags[0].map((tag, index) => (
+                  <li key={tag}><StableText language={language} labels={[tag, item.tags[1][index]]} /></li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
         <div className="tool-heading">
-          <h3>{t(['Tools & technologies', 'Công cụ và công nghệ'])}</h3>
+          <h3><StableText language={language} labels={['Tools & technologies', 'Công cụ và công nghệ']} /></h3>
           <button type="button" onClick={() => setPaused(!paused)}
             aria-label={paused ? t(['Play logos', 'Cho logo chạy']) : t(['Pause logos', 'Tạm dừng logo'])}>
             {paused ? '▶' : 'Ⅱ'}

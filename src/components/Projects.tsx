@@ -1,5 +1,6 @@
+import { StableText } from './StableText';
 import { PROJECTS_UI_COPY } from '../data/portfolio';
-import type { LocalizedText, Project } from '../types/portfolio';
+import type { Language, LocalizedText, Project } from '../types/portfolio';
 import { PaintedHeading } from './PaintedHeading';
 import { Reveal } from './Reveal';
 import { SvgIcon } from './SvgIcon';
@@ -9,16 +10,16 @@ interface ProjectsProps {
   heading: LocalizedText;
   intro: LocalizedText;
   items: readonly Project[];
-  t: (text: LocalizedText) => string;
+  language: Language;
 }
 
-export function Projects({ eyebrow, heading, intro, items, t }: ProjectsProps) {
+export function Projects({ eyebrow, heading, intro, items, language }: ProjectsProps) {
   return (
     <section id="projects" className="section" tabIndex={-1}>
       <Reveal className="shell">
-        <p className="eyebrow">{t(eyebrow)}</p>
-        <PaintedHeading accent={t(['projects', 'dự án'])}>{t(heading)}</PaintedHeading>
-        <p>{t(intro)}</p>
+        <p className="eyebrow"><StableText language={language} labels={eyebrow} /></p>
+        <PaintedHeading language={language} labels={heading} accent={['projects', 'dự án']} />
+        <p><StableText language={language} labels={intro} /></p>
         <div id="project-list" className="cards projects stories">
           {items.map((project) => (
             <a key={project.slug} className="card project" href={`#projects/${project.slug}`}>
@@ -26,10 +27,10 @@ export function Projects({ eyebrow, heading, intro, items, t }: ProjectsProps) {
                 <SvgIcon path={project.mark} size={48} />
               </div>
               <div className="project-copy">
-                <p className="eyebrow">{t(project.role)}</p>
+                <p className="eyebrow"><StableText language={language} labels={project.role} /></p>
                 <h3>{project.name}</h3>
-                <p>{t(project.summary)}</p>
-                <span className="case-link">{t(PROJECTS_UI_COPY.readCaseStudy)}<span className="sr-only"> — {project.name}</span></span>
+                <p><StableText language={language} labels={project.summary} /></p>
+                <span className="case-link"><StableText language={language} labels={PROJECTS_UI_COPY.readCaseStudy} /><span className="sr-only"> — {project.name}</span></span>
               </div>
             </a>
           ))}

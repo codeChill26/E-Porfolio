@@ -1,11 +1,12 @@
-export function PaintedHeading({ children, accent }: { children: string; accent: string }) {
-  const start = children.indexOf(accent);
-  if (start < 0) return <h2>{children}</h2>;
-  return (
-    <h2>
-      {children.slice(0, start)}
-      <em className="paint">{accent}</em>
-      {children.slice(start + accent.length)}
-    </h2>
-  );
+import type { Language, LocalizedText } from '../types/portfolio';
+import { StableText } from './StableText';
+
+interface HeadingProps {
+  labels: LocalizedText;
+  language: Language;
+  accent: string | LocalizedText;
+}
+
+export function PaintedHeading(props: HeadingProps) {
+  return <h2><StableText {...props} /></h2>;
 }

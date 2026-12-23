@@ -1,0 +1,42 @@
+.startup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #0b0e17;
+  pointer-events: none;
+}
+[data-theme="light"] .startup { background: #f5f6fc; }
+.startup b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: #3559d1;
+  color: white;
+  font: 800 26px/1 system-ui, sans-serif;
+}
+.startup b::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 2px solid #6389ff40;
+  border-top-color: #6389ff;
+  border-radius: 50%;
+}
+#root:not(:empty) + .startup { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .startup b::after { animation: startup-spin .85s linear infinite; }
+  #root:not(:empty) + .startup {
+    animation: startup-exit .24s .28s ease-out backwards;
+  }
+  #root:not(:empty) + .startup b::after { animation-iteration-count: 1; }
+  @keyframes startup-spin { to { transform: rotate(360deg); } }
+  @keyframes startup-exit {
+    from { visibility: visible; opacity: 1; }
+    to { visibility: visible; opacity: 0; }
+  }
+}

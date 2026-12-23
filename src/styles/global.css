@@ -118,7 +118,7 @@ figure {
 
 .header-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   column-gap: 16px;
   min-height: 72px;
@@ -177,8 +177,18 @@ figure {
   white-space: nowrap;
 }
 
-.nav a {
-  white-space: nowrap;
+.stable-text { display: grid; min-width: 0; }
+.case-link .stable-text, .footer small .stable-text, .section a:not(.btn) > .stable-text {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: top;
+}
+.tags .stable-text, .footer-nav .stable-text { text-align: center; }
+.nav .stable-text, .btn .stable-text, .hero-focus b { text-align: center; }
+.stable-text > span { grid-area: 1 / 1; min-width: 0; }
+.stable-text > [aria-hidden="true"] { visibility: hidden; }
+@media (max-width: 1040px) {
+  .nav .stable-text { text-align: start; }
 }
 
 .nav a:hover,
@@ -229,7 +239,12 @@ figure {
 }
 
 #language {
-  width: auto;
+  translate: none;
+  scale: none;
+  display: grid;
+  grid-template-columns: 2.2ch 2ch 2.2ch;
+  justify-items: center;
+  width: max-content;
   padding: 0 8px;
   white-space: nowrap;
   font: 500 0.8125rem/1 var(--mono);
@@ -1141,10 +1156,22 @@ html.switching body {
   .case-link::after, .skill-sticker, .logo-mark, .hero-focus b {
     transition: transform .26s ease-out;
   }
-  .expertise details[open] p, .expertise .card {
+  .expertise details[open] p {
     animation: detail-in .24s ease-out;
   }
-  .expertise .card:nth-child(even) { animation-delay: 45ms; animation-fill-mode: backwards; }
+  .expertise .card { --step: 0ms; }
+  .expertise .card:nth-child(2) { --step: 75ms; }
+  .expertise .card:nth-child(3) { --step: 150ms; }
+  .expertise .card:nth-child(4) { --step: 225ms; }
+  .reveal:not(.pending) .expertise .card {
+    animation: skill-enter .46s var(--step) cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  .reveal:not(.pending) .skill-sticker path {
+    animation: sketch-icon .62s calc(var(--step) + 90ms) ease-out backwards;
+  }
+  .expertise .card:has(details[open]) .skill-sticker svg {
+    animation: sticker-pop .42s ease-out;
+  }
   .reveal:not(.pending) .paint::before {
     animation: paint-in .52s .12s ease-out backwards;
   }
@@ -1164,6 +1191,17 @@ html.switching body {
       transform: translateY(-2px) rotate(3deg) scale(1.03);
     }
   }
+}
+@keyframes skill-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+}
+@keyframes sketch-icon {
+  from { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  to { stroke-dasharray: 100; stroke-dashoffset: 0; }
+}
+@keyframes sticker-pop {
+  35% { transform: rotate(-12deg) scale(1.18); }
+  70% { transform: rotate(6deg) scale(.96); }
 }
 @keyframes detail-in {
   from { opacity: 0; transform: translateY(6px); }

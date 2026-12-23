@@ -124,7 +124,7 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
   },
   projectsSection: {
     eyebrow: ['Selected work', 'Chuyện dự án'],
-    heading: ['Three projects, three questions.', 'Ba dự án, ba câu hỏi.'],
+    heading: ['Highlighted Projects.', 'Dự án tiêu biểu.'],
     intro: [
       'Each story starts with a customer question and follows the decisions I made along the way.',
       'Mỗi câu chuyện kể về một câu hỏi của mình khi tìm hiểu khách hàng, những quyết định và bài học sau đó.',

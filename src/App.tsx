@@ -46,20 +46,20 @@ export function App({ track }: AppProps) {
 
       <main id="main" tabIndex={-1}>
         <div id="overview" hidden={Boolean(activeProject)}>
-          <Hero hero={track.hero} role={track.role} t={t} />
+          <Hero language={language} hero={track.hero} role={track.role} t={t} />
           <Projects
             eyebrow={track.projectsSection.eyebrow}
             heading={track.projectsSection.heading}
             intro={track.projectsSection.intro}
             items={track.projectsSection.items}
-            t={t}
+            language={language}
           />
-          <About about={track.about} t={t} />
+          <About about={track.about} language={language} />
           <Approach
             eyebrow={track.approachSection.eyebrow}
             heading={track.approachSection.heading}
             steps={track.approachSection.steps}
-            t={t}
+            language={language}
           />
           <Expertise
             showAI={hash === 'ai-skills'}
@@ -69,14 +69,14 @@ export function App({ track }: AppProps) {
             language={language}
             t={t}
           />
-          <Experience {...track.experienceSection} t={t} />
-          <Contact contact={track.contact} t={t} />
+          <Experience {...track.experienceSection} language={language} />
+          <Contact contact={track.contact} language={language} t={t} />
         </div>
 
-        <CaseStudyView project={activeProject} caseRef={caseRef} t={t} />
+        <CaseStudyView project={activeProject} caseRef={caseRef} language={language} />
       </main>
 
-      <Footer role={track.role} t={t} />
+      <Footer role={track.role} language={language} t={t} />
       <Chat track={track} t={t} />
     </>
   );

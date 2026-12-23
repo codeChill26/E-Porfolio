@@ -1,14 +1,16 @@
 import portraitImg from '../phil-portrait.webp';
 import { SITE_META } from '../data/portfolio';
-import type { HeroCopy, LocalizedText } from '../types/portfolio';
+import { StableText } from './StableText';
+import type { Language, HeroCopy, LocalizedText } from '../types/portfolio';
 
 interface HeroProps {
+  language: Language;
   hero: HeroCopy;
   role: LocalizedText;
   t: (text: LocalizedText) => string;
 }
 
-export function Hero({ hero, role, t }: HeroProps) {
+export function Hero({ language, hero, role, t }: HeroProps) {
   return (
     <section id="home" className="hero" aria-labelledby="name" tabIndex={-1}
       onPointerMove={event => {
@@ -67,7 +69,7 @@ export function Hero({ hero, role, t }: HeroProps) {
         </div>
 
         <div className="hero-copy">
-          <p className="greeting">{t(hero.greeting)}</p>
+          <p className="greeting"><StableText language={language} labels={hero.greeting} /></p>
           <h1 id="name" aria-label={SITE_META.brandName}>
             {SITE_META.brandName.split(' ').map((word, row) => (
               <b className="name-word" key={word}>
@@ -79,31 +81,31 @@ export function Hero({ hero, role, t }: HeroProps) {
             ))}
             <span>.</span>
           </h1>
-          <p className="role">{t(role)}</p>
+          <p className="role"><StableText language={language} labels={role} /></p>
           <p className="hero-description">
-            <strong>{t(hero.descriptionLead)}</strong>
-            <span>{t(hero.descriptionBody)}</span>
+            <strong><StableText language={language} labels={hero.descriptionLead} /></strong>
+            <StableText language={language} labels={hero.descriptionBody} />
           </p>
           <div className="buttons">
             <a className="btn primary" href="#projects">
-              {t(hero.exploreProjects)}
+              <StableText language={language} labels={hero.exploreProjects} />
             </a>
             <a className="btn" href="#about">
-              {t(['My story', 'Chuyện của mình'])}
+              <StableText language={language} labels={['My story', 'Chuyện của mình']} />
             </a>
           </div>
         </div>
 
         <aside className="hero-focus" aria-label={t(hero.focusTitle)}>
-          <span className="eyebrow">{t(hero.focusTitle)}</span>
+          <span className="eyebrow"><StableText language={language} labels={hero.focusTitle} /></span>
           {hero.focusItems.map((item) => (
-            <b key={item[0]}>{t(item)}</b>
+            <b key={item[0]}><StableText language={language} labels={item} /></b>
           ))}
         </aside>
 
         <div className="hero-meta">
-          <span>{t(hero.location)}</span>
-          <a href="#projects">{t(hero.scrollExplore)}</a>
+          <span><StableText language={language} labels={hero.location} /></span>
+          <a href="#projects"><StableText language={language} labels={hero.scrollExplore} /></a>
         </div>
       </div>
     </section>

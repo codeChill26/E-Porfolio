@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { hasContact, NAV_ITEMS, SITE_META } from '../data/portfolio';
 import type { Language, LocalizedText, Theme } from '../types/portfolio';
+import { StableText } from './StableText';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -94,7 +95,7 @@ export function Header({
                 href={`#${item.hash}`}
                 aria-current={item.hash === currentNavHash ? 'location' : undefined}
               >
-                {t(item.label)}
+                <StableText labels={item.label} language={language} />
               </a>
             ))}
           </nav>
@@ -154,7 +155,7 @@ export function Header({
               </button>
 
               <a className="btn" href={hasContact ? "#contact" : "#projects"}>
-                {hasContact ? t(SITE_META.connectCta) : t(['Explore my work', 'Khám phá dự án'])}
+                <StableText language={language} labels={hasContact ? SITE_META.connectCta : ['Explore my work', 'Khám phá dự án']} />
               </a>
             </>
           )}

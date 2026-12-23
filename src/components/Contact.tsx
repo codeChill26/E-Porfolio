@@ -1,10 +1,12 @@
+import { StableText } from './StableText';
 import { hasContact, PROFILE_LINKS, socialLinks } from '../data/portfolio';
-import type { ContactCopy, LocalizedText } from '../types/portfolio';
+import type { ContactCopy, Language, LocalizedText } from '../types/portfolio';
 import { PaintedHeading } from './PaintedHeading';
 import { Reveal } from './Reveal';
 
 interface ContactProps {
   contact: ContactCopy;
+  language: Language;
   t: (text: LocalizedText) => string;
 }
 
@@ -29,17 +31,17 @@ function SocialIcon({ label }: { label: string }) {
   );
 }
 
-export function Contact({ contact, t }: ContactProps) {
+export function Contact({ contact, language, t }: ContactProps) {
   return (
     <section id="contact" className="section contact" tabIndex={-1}>
       <Reveal className="shell">
-        <p className="eyebrow">{t(contact.eyebrow)}</p>
-        <PaintedHeading accent={t(['connect', 'kết nối'])}>{t(contact.heading)}</PaintedHeading>
-        <p>{t(contact.description)}</p>
+        <p className="eyebrow"><StableText language={language} labels={contact.eyebrow} /></p>
+        <PaintedHeading language={language} labels={contact.heading} accent={['connect', 'kết nối']} />
+        <p><StableText language={language} labels={contact.description} /></p>
 
         <div id="contact-links" className="buttons" hidden={!hasContact}>
           {PROFILE_LINKS.email && (
-            <a className="btn primary" href={`mailto:${PROFILE_LINKS.email}`}>{t(contact.emailLabel)}</a>
+            <a className="btn primary" href={`mailto:${PROFILE_LINKS.email}`}><StableText language={language} labels={contact.emailLabel} /></a>
           )}
           {socialLinks.map(({ label, href }) => (
             <a key={label} className="btn social-link" href={href} target="_blank" rel="noopener noreferrer">
@@ -51,11 +53,11 @@ export function Contact({ contact, t }: ContactProps) {
         </div>
         <div className="buttons contact-secondary">
           <a className={hasContact ? 'work-link' : 'btn primary'} href="#projects">
-            {t(['Explore my work', 'Khám phá dự án'])}
+            <StableText language={language} labels={['Explore my work', 'Khám phá dự án']} />
             {hasContact && <span aria-hidden="true">↑</span>}
           </a>
-          {PROFILE_LINKS.resume && <a className="btn" href={PROFILE_LINKS.resume} download>{t(contact.resumeLabel)}</a>}
-          {!hasContact && <a className="btn" href="#projects/tisobi">{t(contact.note)} ↗</a>}
+          {PROFILE_LINKS.resume && <a className="btn" href={PROFILE_LINKS.resume} download><StableText language={language} labels={contact.resumeLabel} /></a>}
+          {!hasContact && <a className="btn" href="#projects/tisobi"><StableText language={language} labels={contact.note} /> ↗</a>}
         </div>
       </Reveal>
     </section>
