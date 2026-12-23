@@ -5,6 +5,8 @@ export type LocalizedText = readonly [en: string, vi: string];
 export interface ProfileLinks {
   readonly email: string;
   readonly linkedin: string;
+  readonly facebook: string;
+  readonly zalo: string;
   readonly github: string;
   readonly resume: string;
   readonly tisobi: string;
@@ -13,13 +15,6 @@ export interface ProfileLinks {
 export interface NavItem {
   readonly hash: string;
   readonly label: LocalizedText;
-}
-
-export interface SparkSpec {
-  readonly x: string;
-  readonly y: string;
-  readonly turn: string;
-  readonly delay: string;
 }
 
 export interface ProfileFact {
@@ -52,6 +47,7 @@ export interface Project {
 }
 
 export interface ExperienceItem {
+  readonly organization: LocalizedText;
   readonly id: string;
   readonly title: LocalizedText;
   readonly copy: LocalizedText;
@@ -131,15 +127,4 @@ export interface PortfolioTrackData {
   };
   readonly beyond: BeyondCopy;
   readonly contact: ContactCopy;
-}
-
-export interface HubTrackCard {
-  readonly id: 'ai-engineer' | 'strategic-marketer';
-  readonly href: string;
-  readonly eyebrow: LocalizedText;
-  readonly title: LocalizedText;
-  readonly summary: LocalizedText;
-  readonly tags: readonly LocalizedText[];
-  readonly cta: LocalizedText;
-  readonly iconPath: string;
 }

@@ -10,7 +10,9 @@ interface RouteState {
 }
 
 function readHash(): string {
-  return window.location.hash.slice(1) || 'home';
+  const hash = window.location.hash.slice(1);
+  if (hash === 'beyond-marketing') return 'expertise';
+  return hash || 'home';
 }
 
 export function useHashRoute(
@@ -53,7 +55,7 @@ export function useHashRoute(
       return;
     }
 
-    const section = document.getElementById(route.hash);
+    const section = document.getElementById(route.hash === 'ai-skills' ? 'expertise' : route.hash);
     if (section && (route.mode === 'navigate' || (route.mode === 'initial' && hadInitialHashRef.current))) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       section.scrollIntoView({

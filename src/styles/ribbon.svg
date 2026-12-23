@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <path id="loop" fill="none" stroke="black" stroke-width="2" d="M-12 290C45 26 363 1 272 148S-30 353 132 191 432 206 348 419"/>
+    <g id="bundle">
+      <use href="#loop"/><use href="#loop" y="6"/><use href="#loop" y="12"/><use href="#loop" y="18"/>
+    </g>
+  </defs>
+  <use href="#bundle"/><use href="#bundle" y="24"/><use href="#bundle" y="48"/><use href="#bundle" y="72"/>
+</svg>

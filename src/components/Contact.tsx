@@ -1,5 +1,6 @@
-import { PROFILE_LINKS } from '../data/portfolio';
+import { hasContact, PROFILE_LINKS, socialLinks } from '../data/portfolio';
 import type { ContactCopy, LocalizedText } from '../types/portfolio';
+import { PaintedHeading } from './PaintedHeading';
 import { Reveal } from './Reveal';
 
 interface ContactProps {
@@ -7,76 +8,55 @@ interface ContactProps {
   t: (text: LocalizedText) => string;
 }
 
-interface ContactLinkItem {
-  readonly href: string;
-  readonly label: string;
-  readonly className: string;
-  readonly download?: boolean;
-  readonly external?: boolean;
+function SocialIcon({ label }: { label: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      {label === 'Facebook' && <>
+        <circle cx="12" cy="12" r="12" fill="#1877f2" />
+        <path fill="white" d="M14 24V14h3l.5-4H14V8c0-1 .4-1.5 1.7-1.5H18V3.2C12 2 10 4 10 8v2H7v4h3v10z" />
+      </>}
+      {label === 'LinkedIn' && <>
+        <rect width="24" height="24" rx="4" fill="#0a66c2" />
+        <circle cx="5.5" cy="5.5" r="2" fill="white" />
+        <path fill="white" d="M4 9h3.2v11H4zm6 0h3v1.5C15 7.4 21 8 21 14v6h-3.4v-6c0-3.2-4.3-3.2-4.3.4V20H10z" />
+      </>}
+      {label === 'Zalo' && <>
+        <rect width="24" height="24" rx="6" fill="#0866ff" />
+        <path fill="white" d="M5 1H19Q23 1 23 6V17Q17 23 8 20L3 21L5 18Q-2 9 5 1" />
+        <text x="12" y="14" textAnchor="middle" fontFamily="Arial" fontWeight="bold" fontSize="9" fill="#075be2">Zalo</text>
+      </>}
+    </svg>
+  );
 }
 
 export function Contact({ contact, t }: ContactProps) {
-  const links: ContactLinkItem[] = [];
-
-  if (PROFILE_LINKS.email) {
-    links.push({
-      href: `mailto:${PROFILE_LINKS.email}`,
-      label: t(contact.emailLabel),
-      className: 'btn primary',
-    });
-  }
-  if (PROFILE_LINKS.linkedin) {
-    links.push({
-      href: PROFILE_LINKS.linkedin,
-      label: 'LinkedIn',
-      className: 'btn',
-      external: true,
-    });
-  }
-  if (PROFILE_LINKS.github) {
-    links.push({
-      href: PROFILE_LINKS.github,
-      label: 'GitHub',
-      className: 'btn',
-      external: true,
-    });
-  }
-  if (PROFILE_LINKS.resume) {
-    links.push({
-      href: PROFILE_LINKS.resume,
-      label: t(contact.resumeLabel),
-      className: 'btn',
-      download: true,
-    });
-  }
-
-  const hasLinks = links.length > 0;
-
   return (
     <section id="contact" className="section contact" tabIndex={-1}>
       <Reveal className="shell">
         <p className="eyebrow">{t(contact.eyebrow)}</p>
-        <h2>{t(contact.heading)}</h2>
+        <PaintedHeading accent={t(['connect', 'kết nối'])}>{t(contact.heading)}</PaintedHeading>
         <p>{t(contact.description)}</p>
 
-        <div id="contact-links" className="buttons" hidden={!hasLinks}>
-          {links.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={item.className}
-              download={item.download ? '' : undefined}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noreferrer' : undefined}
-            >
-              {item.label}
+        <div id="contact-links" className="buttons" hidden={!hasContact}>
+          {PROFILE_LINKS.email && (
+            <a className="btn primary" href={`mailto:${PROFILE_LINKS.email}`}>{t(contact.emailLabel)}</a>
+          )}
+          {socialLinks.map(({ label, href }) => (
+            <a key={label} className="btn social-link" href={href} target="_blank" rel="noopener noreferrer">
+              <SocialIcon label={label} />{label}
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only">{t([' (opens in a new tab)', ' (mở trong tab mới)'])}</span>
             </a>
           ))}
         </div>
-
-        <p id="contact-note" hidden={hasLinks}>
-          {t(contact.note)}
-        </p>
+        <div className="buttons contact-secondary">
+          <a className={hasContact ? 'work-link' : 'btn primary'} href="#projects">
+            {t(['Explore my work', 'Khám phá dự án'])}
+            {hasContact && <span aria-hidden="true">↑</span>}
+          </a>
+          {PROFILE_LINKS.resume && <a className="btn" href={PROFILE_LINKS.resume} download>{t(contact.resumeLabel)}</a>}
+          {!hasContact && <a className="btn" href="#projects/tisobi">{t(contact.note)} ↗</a>}
+        </div>
       </Reveal>
     </section>
   );

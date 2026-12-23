@@ -1,4 +1,5 @@
 import type { BeyondCopy, LocalizedText } from '../types/portfolio';
+import { PaintedHeading } from './PaintedHeading';
 import { Reveal } from './Reveal';
 
 interface BeyondEngineeringProps {
@@ -12,7 +13,7 @@ export function BeyondEngineering({ beyond, t }: BeyondEngineeringProps) {
       <Reveal className="shell split">
         <div>
           <p className="eyebrow">{t(beyond.eyebrow)}</p>
-          <h2>{t(beyond.heading)}</h2>
+          <PaintedHeading accent={t(['Tech', 'công nghệ'])}>{t(beyond.heading)}</PaintedHeading>
         </div>
         <div>
           {beyond.paragraphs.map((paragraph) => (

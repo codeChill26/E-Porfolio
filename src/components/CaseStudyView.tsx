@@ -29,6 +29,11 @@ export function CaseStudyView({ project, caseRef, t }: CaseStudyViewProps) {
               </section>
             ))}
           </div>
+          <div className="buttons">
+            <a className="btn" href="#experience">{t(['My background', 'Hành trình của mình'])}</a>
+            <a className="btn" href="#approach">{t(['How I think', 'Góc nhìn của mình'])} →</a>
+            <a className="btn" href="#contact">{t(['Let’s connect', 'Kết nối'])}</a>
+          </div>
           {project.slug === 'tisobi' && PROFILE_LINKS.tisobi && (
             <a className="btn primary" href={PROFILE_LINKS.tisobi} target="_blank" rel="noreferrer">
               {t(PROJECTS_UI_COPY.visitTisobi)}

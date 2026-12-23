@@ -2,11 +2,11 @@ import type { PortfolioTrackData } from '../../types/portfolio';
 
 export const AI_ENGINEER_TRACK: PortfolioTrackData = {
   id: 'ai-engineer',
-  pageTitle: ['Phil Huỳnh — AI Engineer', 'Phil Huỳnh — Kỹ sư AI'],
+  pageTitle: ['Phil Huynh — AI Engineer', 'Phil Huynh — Kỹ sư AI'],
   role: ['AI Engineer', 'Kỹ sư AI'],
   hero: {
     greeting: ["Hello, I'm", 'Xin chào, tôi là'],
-    portraitAlt: ['Portrait of Phil Huỳnh', 'Ảnh chân dung Phil Huỳnh'],
+    portraitAlt: ['Portrait of Phil Huynh', 'Ảnh chân dung Phil Huynh'],
     descriptionLead: [
       'Turning business problems into reliable AI & software systems.',
       'Giải quyết bài toán doanh nghiệp bằng hệ thống AI và phần mềm thực tiễn.',
@@ -63,7 +63,7 @@ export const AI_ENGINEER_TRACK: PortfolioTrackData = {
   },
   expertiseSection: {
     eyebrow: ['Expertise', 'Chuyên môn'],
-    heading: ['From Problems to Practical AI Systems.', 'Từ bài toán đến hệ thống AI thực tế.'],
+    heading: ['AI skills in practice.', 'Kỹ năng AI qua dự án.'],
     items: [
       {
         id: 'ai-agents',
@@ -277,7 +277,8 @@ export const AI_ENGINEER_TRACK: PortfolioTrackData = {
     items: [
       {
         id: 'tisobi',
-        title: ['Founder — TISOBI', 'Nhà sáng lập — TISOBI'],
+        organization: ['TISOBI', 'TISOBI'],
+        title: ['Founder', 'Nhà sáng lập'],
         copy: [
           'Architecting AI agent and workflow automation proposals tailored to business operations for an independent venture in development.',
           'Thiết kế giải pháp AI Agent và quy trình tự động hóa gắn với vận hành doanh nghiệp cho dự án đang phát triển.',
@@ -285,7 +286,8 @@ export const AI_ENGINEER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'hc-robot',
-        title: ['Full-stack & AI Developer — HC-Robot Concierge', 'Lập trình viên Full-stack & AI — HC-Robot Concierge'],
+        organization: ['HC-Robot Concierge', 'HC-Robot Concierge'],
+        title: ['Full-stack & AI Developer', 'Lập trình viên Full-stack & AI'],
         copy: [
           'Built conversational AI and automation workflows for an autonomous hotel lobby concierge robot.',
           'Xây dựng AI hội thoại và workflow tự động hóa cho robot lễ tân khách sạn tự hành.',
@@ -293,7 +295,8 @@ export const AI_ENGINEER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'snapon',
-        title: ['Full-stack Developer — SnapOn', 'Lập trình viên full-stack — SnapOn'],
+        organization: ['SnapOn', 'SnapOn'],
+        title: ['Full-stack Developer', 'Lập trình viên full-stack'],
         copy: [
           'Developed full-stack features for a peer-to-peer marketplace for small jobs. Ended after five months of development.',
           'Phát triển tính năng full-stack cho nền tảng kết nối việc nhỏ. Dự án dừng sau 5 tháng phát triển.',
@@ -301,7 +304,8 @@ export const AI_ENGINEER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'fpt',
-        title: ['Software Engineering — FPT University', 'Kỹ thuật phần mềm — Đại học FPT'],
+        organization: ['FPT University', 'Đại học FPT'],
+        title: ['Software Engineering', 'Kỹ thuật phần mềm'],
         copy: [
           'Building a foundation in programming, software architecture, databases, and collaborative software development.',
           'Xây dựng nền tảng về lập trình, kiến trúc phần mềm, cơ sở dữ liệu và phát triển phần mềm theo nhóm.',

@@ -1,9 +1,9 @@
+import { Chat } from './components/Chat';
+import { Experience } from './components/Experience';
 import { About } from './components/About';
 import { Approach } from './components/Approach';
-import { BeyondEngineering } from './components/BeyondEngineering';
 import { CaseStudyView } from './components/CaseStudyView';
 import { Contact } from './components/Contact';
-import { Experience } from './components/Experience';
 import { Expertise } from './components/Expertise';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -35,7 +35,7 @@ export function App({ track }: AppProps) {
       </a>
 
       <Header
-        activeHash={hash}
+        activeHash={hash === 'ai-skills' ? 'expertise' : hash}
         hasActiveProject={Boolean(activeProject)}
         language={language}
         theme={theme}
@@ -47,14 +47,6 @@ export function App({ track }: AppProps) {
       <main id="main" tabIndex={-1}>
         <div id="overview" hidden={Boolean(activeProject)}>
           <Hero hero={track.hero} role={track.role} t={t} />
-          <About about={track.about} t={t} />
-          <Expertise
-            eyebrow={track.expertiseSection.eyebrow}
-            heading={track.expertiseSection.heading}
-            items={track.expertiseSection.items}
-            language={language}
-            t={t}
-          />
           <Projects
             eyebrow={track.projectsSection.eyebrow}
             heading={track.projectsSection.heading}
@@ -62,19 +54,22 @@ export function App({ track }: AppProps) {
             items={track.projectsSection.items}
             t={t}
           />
-          <Experience
-            eyebrow={track.experienceSection.eyebrow}
-            heading={track.experienceSection.heading}
-            items={track.experienceSection.items}
-            t={t}
-          />
+          <About about={track.about} t={t} />
           <Approach
             eyebrow={track.approachSection.eyebrow}
             heading={track.approachSection.heading}
             steps={track.approachSection.steps}
             t={t}
           />
-          <BeyondEngineering beyond={track.beyond} t={t} />
+          <Expertise
+            showAI={hash === 'ai-skills'}
+            eyebrow={track.expertiseSection.eyebrow}
+            heading={track.expertiseSection.heading}
+            items={track.expertiseSection.items}
+            language={language}
+            t={t}
+          />
+          <Experience {...track.experienceSection} t={t} />
           <Contact contact={track.contact} t={t} />
         </div>
 
@@ -82,6 +77,7 @@ export function App({ track }: AppProps) {
       </main>
 
       <Footer role={track.role} t={t} />
+      <Chat track={track} t={t} />
     </>
   );
 }

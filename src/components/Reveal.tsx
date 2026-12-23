@@ -26,7 +26,7 @@ export function Reveal({ className = '', children }: RevealProps) {
         setRevealed(true);
         observer.unobserve(entry.target);
       }
-    });
+    }, { rootMargin: '120px 0px' });
 
     observer.observe(node);
     return () => observer.disconnect();

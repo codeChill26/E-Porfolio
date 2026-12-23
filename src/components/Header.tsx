@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NAV_ITEMS, SITE_META } from '../data/portfolio';
+import { hasContact, NAV_ITEMS, SITE_META } from '../data/portfolio';
 import type { Language, LocalizedText, Theme } from '../types/portfolio';
 import { Logo } from './Logo';
 
@@ -46,11 +46,33 @@ export function Header({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const currentNavHash = hasActiveProject ? 'projects' : activeHash;
+  useEffect(() => {
+    if (menuOpen) document.querySelector<HTMLAnchorElement>('#navigation a')?.focus();
+  }, [menuOpen]);
+
+  const [visibleSection, setVisibleSection] = useState(activeHash);
+  useEffect(() => {
+    if (hasActiveProject || !('IntersectionObserver' in window)) return;
+    setVisibleSection(activeHash);
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setVisibleSection(entry.target.id);
+      }
+    }, { rootMargin: '-15% 0px -65% 0px' });
+    for (const { hash } of NAV_ITEMS) {
+      const section = document.getElementById(hash);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [activeHash, hasActiveProject]);
+
+  const currentNavHash = hasActiveProject ? 'projects' : visibleSection;
   const isLight = theme === 'light';
 
   return (
-    <header className="header">
+    <header className="header" onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+    }}>
       <div className="shell header-inner">
         <Logo href={logoHref} />
 
@@ -60,7 +82,10 @@ export function Header({
             className={menuOpen ? 'nav open' : 'nav'}
             aria-label={t(SITE_META.mainNavLabel)}
             onClick={(event) => {
-              if ((event.target as HTMLElement).closest('a')) setMenuOpen(false);
+              const link = (event.target as HTMLElement).closest('a');
+              if (!link) return;
+              setMenuOpen(false);
+              if (link.hash === window.location.hash) document.getElementById(link.hash.slice(1))?.focus();
             }}
           >
             {NAV_ITEMS.map((item) => (
@@ -128,8 +153,8 @@ export function Header({
                 {menuOpen ? '×' : '≡'}
               </button>
 
-              <a className="btn" href="#contact">
-                {t(SITE_META.connectCta)}
+              <a className="btn" href={hasContact ? "#contact" : "#projects"}>
+                {hasContact ? t(SITE_META.connectCta) : t(['Explore my work', 'Khám phá dự án'])}
               </a>
             </>
           )}

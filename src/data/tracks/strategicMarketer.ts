@@ -2,45 +2,45 @@ import type { PortfolioTrackData } from '../../types/portfolio';
 
 export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
   id: 'strategic-marketer',
-  pageTitle: ['Phil Huỳnh — Strategic Marketer', 'Phil Huỳnh — Strategic Marketer'],
-  role: ['Strategic Marketer', 'Strategic Marketer'],
+  pageTitle: ['Phil Huynh — Business, Technology & People', 'Phil Huynh — Kinh doanh, công nghệ và con người'],
+  role: ['Business, technology & people', 'Kinh doanh, công nghệ và con người'],
   hero: {
     greeting: ["Hello, I'm", 'Xin chào, tôi là'],
-    portraitAlt: ['Portrait of Phil Huỳnh', 'Ảnh chân dung Phil Huỳnh'],
+    portraitAlt: ['Portrait of Phil Huynh', 'Ảnh chân dung Phil Huynh'],
     descriptionLead: [
-      'Turning customer insights into clear positioning and market-fit solutions.',
-      'Chuyển hóa thấu hiểu khách hàng thành định vị rõ ràng và giải pháp đúng thị trường.',
+      'What makes someone trust a new product?',
+      'Điều gì khiến bạn tin một sản phẩm mới?',
     ],
     descriptionBody: [
-      'Founder of TISOBI with a Software Engineering foundation from FPT University. I focus on customer discovery, value proposition design, and AI-enabled marketing workflows.',
-      'Nhà sáng lập TISOBI với nền tảng Kỹ thuật phần mềm tại Đại học FPT. Mình tập trung vào nghiên cứu khách hàng, thiết kế tuyên ngôn giá trị và ứng dụng AI vào vận hành marketing.',
+      'I studied software engineering. Now I explore that question through marketing, business development and building TISOBI.',
+      'Từ nền tảng kỹ thuật phần mềm, mình tìm câu trả lời qua marketing, phát triển kinh doanh và hành trình xây dựng TISOBI.',
     ],
-    exploreProjects: ['Explore Case Studies', 'Xem Case Study'],
+    exploreProjects: ['Explore my work', 'Khám phá dự án'],
     focusTitle: ['Focus areas', 'Trọng tâm'],
     focusItems: [
-      ['Positioning', 'Định vị'],
-      ['Discovery', 'Khách hàng'],
-      ['Growth Ops', 'Tăng trưởng'],
+      ['Marketing', 'Marketing'],
+      ['Research', 'Nghiên cứu'],
+      ['Startups', 'Khởi nghiệp'],
     ],
     location: ['Based in Vietnam', 'Việt Nam'],
     scrollExplore: ['Scroll to explore', 'Cuộn để khám phá'],
   },
   about: {
-    eyebrow: ['About me', 'Giới thiệu'],
-    heading: ['Understanding Buyers Before Building.', 'Hiểu khách hàng trước khi tạo giải pháp.'],
+    eyebrow: ['My story', 'Chuyện của mình'],
+    heading: ['How I found marketing through code.', 'Từ viết code đến làm marketing.'],
     paragraphs: [
       [
-        'My background in Software Engineering taught me how products are built—but working on a peer-to-peer startup, a hotel concierge robot, and my own venture showed me that products only succeed when they solve an urgent customer problem.',
-        'Nền tảng Kỹ thuật phần mềm giúp mình hiểu cách sản phẩm vận hành—nhưng qua trải nghiệm startup, dự án robot lễ tân khách sạn và khởi nghiệp riêng, mình nhận ra sản phẩm chỉ thành công khi giải đúng nỗi đau thực sự của khách hàng.',
+        'I studied software engineering at FPT University. Working on SnapOn taught me that even a simple marketplace depends on a hard question. Would you trust a stranger to take on a small job?',
+        'Mình học Kỹ thuật phần mềm ở Đại học FPT. Khi làm SnapOn, mình gặp một câu hỏi khó hơn chuyện viết code. Liệu bạn có tin một người lạ đủ để giao cho họ một việc nhỏ?',
       ],
       [
-        'I am now focused on developing strategic marketing craft: identifying target customer segments, uncovering operational pain points, shaping clear value propositions, and bridging technical solutions with real business buyers.',
-        'Hiện mình tập trung phát triển chuyên sâu về Strategic Marketing: xác định phân khúc khách hàng mục tiêu, phân tích điểm nghẽn vận hành, xây dựng thông điệp giá trị rõ ràng và kết nối giải pháp công nghệ với nhu cầu kinh doanh thực tế.',
+        'SnapOn closed after five months. I took that question about trust with me to TISOBI, where I now explore which tasks businesses feel comfortable handing over to AI.',
+        'SnapOn dừng lại sau năm tháng. Giờ đây, khi xây dựng TISOBI, mình vẫn nghĩ về niềm tin. Lần này, mình muốn biết doanh nghiệp sẵn lòng giao việc gì cho AI.',
       ],
     ],
     quote: [
-      'Start with the customer problem, not the product.',
-      'Bắt đầu từ vấn đề khách hàng, không phải từ tính năng.',
+      'What would make you comfortable trying this?',
+      'Điều gì khiến bạn yên tâm dùng thử?',
     ],
     facts: [
       {
@@ -65,8 +65,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
     ],
   },
   expertiseSection: {
-    eyebrow: ['Marketing capabilities', 'Năng lực chuyên môn'],
-    heading: ['From Market Discovery to Clear Positioning.', 'Từ nghiên cứu thị trường đến định vị rõ ràng.'],
+    eyebrow: ['Behind the scenes', 'Hậu trường'],
+    heading: ['How I contribute.', 'Mình có thể đóng góp gì?'],
     items: [
       {
         id: 'customer-discovery',
@@ -86,7 +86,7 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
         title: ['Positioning & Value Proposition Design', 'Định vị & thiết kế tuyên ngôn giá trị'],
         state: ['Venture & project experience', 'Kinh nghiệm dự án & khởi nghiệp'],
         copy: [
-          'Translating complex AI and automation capabilities into clear business outcomes and structured B2B proposals that decision-makers immediately grasp.',
+          'I write B2B proposals that explain which tasks AI can automate and how the workflow would change.',
           'Chuyển hóa năng lực công nghệ phức tạp thành lợi ích kinh doanh dễ hiểu và các đề xuất B2B rõ giá trị cho người ra quyết định.',
         ],
         tags: [
@@ -123,26 +123,26 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
     ],
   },
   projectsSection: {
-    eyebrow: ['Selected case studies', 'Dự án tiêu biểu'],
-    heading: ['Market Positioning, Validation & Lessons.', 'Định vị, kiểm chứng thị trường và bài học.'],
+    eyebrow: ['Selected work', 'Chuyện dự án'],
+    heading: ['Three projects, three questions.', 'Ba dự án, ba câu hỏi.'],
     intro: [
-      'Three real ventures and projects analyzed through customer discovery, value framing, and strategic market lessons.',
-      'Ba dự án thực tế được nhìn nhận dưới góc độ nghiên cứu khách hàng, định vị giá trị và bài học thị trường.',
+      'Each story starts with a customer question and follows the decisions I made along the way.',
+      'Mỗi câu chuyện kể về một câu hỏi của mình khi tìm hiểu khách hàng, những quyết định và bài học sau đó.',
     ],
     items: [
       {
         slug: 'tisobi',
         name: 'TISOBI',
         category: ['B2B Strategy / AI Positioning', 'Chiến lược B2B / Định vị giải pháp'],
-        role: ['Founder & Strategist', 'Nhà sáng lập & Chiến lược'],
+        role: ['Founder & Strategist', 'Nhà sáng lập · Phụ trách chiến lược'],
         title: [
           'TISOBI — Shaping Positioning for B2B AI & Automation',
           'TISOBI — Định vị giải pháp AI & Tự động hóa cho doanh nghiệp',
         ],
         mark: 'M24 4 44 15v19L24 45 4 34V15Z M4 15l20 11 20-11M24 26v19M14 10l20 11v10',
         summary: [
-          'My independent venture in development—focused on identifying target B2B segments, assessing operational needs, and framing clear AI solution offers.',
-          'Dự án kinh doanh mình đang phát triển—tập trung xác định phân khúc B2B mục tiêu, đánh giá nhu cầu vận hành và đóng gói giá trị giải pháp.',
+          'Which business tasks are worth automating with AI?',
+          'Doanh nghiệp nên dùng AI để tự động hóa công việc nào?',
         ],
         sections: [
           {
@@ -179,15 +179,15 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
         slug: 'snapon',
         name: 'SnapOn',
         category: ['Marketplace / Market Validation', 'Startup / Kiểm chứng thị trường'],
-        role: ['Product & Full-stack Contributor', 'Phát triển sản phẩm'],
+        role: ['Product & full-stack development', 'Phát triển sản phẩm và lập trình full-stack'],
         title: [
           'SnapOn — Market Validation Lessons from a Service Marketplace',
           'SnapOn — Bài học thị trường từ nền tảng kết nối việc nhỏ',
         ],
         mark: 'M5 9h15v14H5z M28 26h15v14H28z M20 16h14v10m-6 7H14V23 M10 16h5m18 17h5',
         summary: [
-          'A peer-to-peer marketplace for everyday tasks that ran for five months—providing direct, real-world lessons on market demand and execution.',
-          'Nền tảng kết nối việc nhỏ hoạt động trong 5 tháng—mang lại bài học thực tế sâu sắc về nhu cầu thị trường và triển khai startup.',
+          'What did five months of running a local task marketplace teach us about demand?',
+          'Sau 5 tháng vận hành nền tảng việc nhỏ, mình hiểu gì về nhu cầu thị trường?',
         ],
         sections: [
           {
@@ -224,15 +224,15 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
         slug: 'hc-robot',
         name: 'HC-Robot Concierge',
         category: ['Service Experience / Hospitality', 'Trải nghiệm dịch vụ / Khách sạn'],
-        role: ['Solution & Conversational UX Contributor', 'Phát triển trải nghiệm hội thoại'],
+        role: ['Conversational AI & UX', 'AI hội thoại và trải nghiệm người dùng'],
         title: [
           'HC-Robot — Designing Hospitality Touchpoints Around Guest Needs',
           'HC-Robot — Thiết kế điểm chạm dịch vụ lễ tân quanh nhu cầu khách hàng',
         ],
         mark: 'M8 10h32v27H8z M16 21h3m10 0h3m-14 8h12 M24 10V4m-5 39h10 M4 19v10m40-10v10',
         summary: [
-          'A student engineering project exploring how an autonomous lobby robot can support guest interactions and hospitality service workflows.',
-          'Đồ án nghiên cứu cách robot lễ tân tự hành hỗ trợ tương tác với khách hàng và quy trình phục vụ tại sảnh khách sạn.',
+          'How can a concierge robot help guests in a hotel lobby?',
+          'Robot lễ tân có thể hỗ trợ khách tại sảnh khách sạn ra sao?',
         ],
         sections: [
           {
@@ -269,11 +269,12 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
   },
   experienceSection: {
     eyebrow: ['Experience', 'Kinh nghiệm'],
-    heading: ['Researching, Positioning & Learning.', 'Tích lũy từ dự án và thực tiễn thị trường.'],
+    heading: ['My background.', 'Những trải nghiệm của mình.'],
     items: [
       {
         id: 'tisobi',
-        title: ['Founder & Strategist — TISOBI', 'Nhà sáng lập & Chiến lược — TISOBI'],
+        organization: ['TISOBI', 'TISOBI'],
+        title: ['Founder & Strategist', 'Nhà sáng lập · Phụ trách chiến lược'],
         copy: [
           'Identifying target customers, assessing workflow needs, and shaping positioning and proposals for an AI & automation venture in development.',
           'Xác định khách hàng mục tiêu, khảo sát nhu cầu quy trình và xây dựng định vị, đề xuất giải pháp cho dự án đang phát triển.',
@@ -281,7 +282,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'snapon',
-        title: ['Product & Platform Contributor — SnapOn', 'Phát triển sản phẩm — SnapOn'],
+        organization: ['SnapOn', 'SnapOn'],
+        title: ['Product & Platform Contributor', 'Phát triển sản phẩm'],
         copy: [
           'Built and tested a peer-to-peer service marketplace over five months, gaining direct lessons in market demand and startup challenges.',
           'Tham gia phát triển nền tảng kết nối việc nhỏ trong 5 tháng, rút ra bài học thực tế về nhu cầu thị trường và vận hành startup.',
@@ -289,7 +291,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'hc-robot',
-        title: ['Conversational Experience Contributor — HC-Robot Concierge', 'Phát triển trải nghiệm hội thoại — HC-Robot Concierge'],
+        organization: ['HC-Robot Concierge', 'HC-Robot Concierge'],
+        title: ['Conversational Experience Contributor', 'Phát triển trải nghiệm hội thoại'],
         copy: [
           'Designed conversational interactions and service workflows tailored to hotel guest inquiries and lobby operations.',
           'Thiết kế luồng hội thoại và quy trình phục vụ xoay quanh nhu cầu hỏi đáp của khách tại sảnh khách sạn.',
@@ -297,7 +300,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
       },
       {
         id: 'fpt',
-        title: ['Software Engineering — FPT University', 'Kỹ thuật phần mềm — Đại học FPT'],
+        organization: ['FPT University', 'Đại học FPT'],
+        title: ['Software Engineering', 'Kỹ thuật phần mềm'],
         copy: [
           'Developing analytical structure, product literacy, and cross-functional fluency alongside ongoing study in marketing.',
           'Xây dựng tư duy hệ thống, am hiểu sản phẩm và khả năng phối hợp liên phòng ban song song với việc học marketing.',
@@ -306,8 +310,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
     ],
   },
   approachSection: {
-    eyebrow: ['Strategic framework', 'Tư duy chiến lược'],
-    heading: ['Diagnose the Market. Position with Clarity.', 'Chẩn đoán thị trường. Định vị rõ ràng.'],
+    eyebrow: ['How I think', 'Góc nhìn'],
+    heading: ['Five questions I keep asking.', 'Năm câu hỏi mình hay đặt ra.'],
     steps: [
       {
         id: 'research',
@@ -341,7 +345,7 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
         id: 'iterate',
         title: ['Iterate', 'Tối ưu'],
         copy: ['Learn from buyer feedback and sharpen fit.', 'Thu thập phản hồi thị trường để tinh chỉnh chiến lược.'],
-        question: ['What strengthened clarity & trust?', 'Yếu tố nào giúp tăng độ thuyết phục?'],
+        question: ['What earned the buyer’s trust?', 'Điều gì khiến khách hàng tin tưởng?'],
         iconPath: 'M4 13l5 5 11-12',
       },
     ],
@@ -352,12 +356,8 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
     heading: ['Marketing Strategy Backed by Tech Fluency.', 'Tư duy chiến lược kết hợp am hiểu công nghệ.'],
     paragraphs: [
       [
-        'Coming from Software Engineering means I never treat marketing in isolation from product or operations. I can speak fluently with engineering teams, evaluate AI tools objectively, and spot where automation improves customer experience.',
-        'Xuất thân từ Kỹ thuật phần mềm giúp mình không tách rời marketing khỏi sản phẩm và vận hành. Mình có thể làm việc trơn tru với đội kỹ thuật, đánh giá công cụ AI khách quan và tối ưu trải nghiệm khách hàng.',
-      ],
-      [
-        'I am continuously sharpening my core marketing foundation—customer psychology, positioning, and growth execution—to turn product capabilities into clear commercial value.',
-        'Mình đang tập trung rèn sâu nền tảng marketing—tâm lý khách hàng, định vị thương hiệu và triển khai tăng trưởng—để chuyển hóa năng lực sản phẩm thành giá trị kinh doanh rõ ràng.',
+        'My software background helps me work with engineers and assess where AI can improve the customer experience.',
+        'Nền tảng phần mềm giúp mình làm việc với kỹ sư và đánh giá khi nào AI có thể cải thiện trải nghiệm khách hàng.',
       ],
     ],
     tags: [
@@ -369,13 +369,13 @@ export const STRATEGIC_MARKETER_TRACK: PortfolioTrackData = {
     ],
   },
   contact: {
-    eyebrow: ['Get in touch', 'Liên hệ'],
-    heading: ['Hiring for Strategic Marketing or Growth?', 'Đang tìm Strategic Marketer hoặc Product Marketing?'],
+    eyebrow: ['Get in touch', 'Kết nối'],
+    heading: ['Let’s connect.', 'Cùng kết nối.'],
     description: [
-      "I'm open to Strategic Marketing, Product Marketing, and Growth opportunities—especially in tech, AI, and B2B teams that value customer discovery and clear positioning.",
-      'Mình sẵn sàng trao đổi về các cơ hội Strategic Marketing, Product Marketing và Growth—đặc biệt tại các đội ngũ công nghệ, AI và B2B đề cao nghiên cứu khách hàng và định vị rõ ràng.',
+      'I’d love to hear about a product you’re building, explore a partnership or talk about a role on your team. I’m especially curious about how people choose and trust new technology.',
+      'Mình muốn nghe về sản phẩm bạn đang xây dựng, cùng bàn chuyện hợp tác hoặc tìm hiểu cơ hội trong đội ngũ của bạn. Mình đặc biệt quan tâm đến cách mọi người chọn và tin dùng công nghệ mới.',
     ],
-    note: ['Contact details and résumé will be added here.', 'Thông tin liên hệ và CV sẽ được cập nhật tại đây.'],
+    note: ['Currently building TISOBI', 'Đang xây dựng TISOBI'],
     emailLabel: ['Get in Touch', 'Gửi email'],
     resumeLabel: ['Download Résumé', 'Tải CV'],
   },

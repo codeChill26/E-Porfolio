@@ -1,37 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="vi" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0a0a0e" />
+    <meta name="theme-color" content="#0B0E17" />
     <meta
       name="description"
-      content="Phil Huỳnh — Choose between dedicated portfolios for AI Engineer and Strategic Marketer roles."
+      content="Explore Phil Huỳnh’s work in business development, marketing and software engineering through TISOBI, SnapOn and HC-Robot."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Phil Huỳnh — Portfolio Hub" />
+    <meta property="og:title" content="Phil Huỳnh — Business, Technology & People" />
     <meta
       property="og:description"
-      content="Two dedicated role-focused portfolios by Phil Huỳnh: AI Engineer and Strategic Marketer."
+      content="Explore how Phil Huỳnh brings customer research and product positioning to three technology projects."
     />
-    <title>Phil Huỳnh — Portfolio Hub</title>
+    <title>Phil Huỳnh — Business, Technology & People</title>
+    <meta property="og:image" content="/phil-portrait.png" />
+    <meta property="og:image:alt" content="Phil Huỳnh" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
+      const root = document.documentElement;
+      let preference;
       try {
-        var doc = document.documentElement;
-        doc.dataset.theme = localStorage.getItem('phil-theme') === 'light' ? 'light' : 'dark';
-        doc.lang = localStorage.getItem('phil-language') === 'en' ? 'en' : 'vi';
+        preference = localStorage.getItem('phil-theme');
+        root.lang = localStorage.getItem('phil-language') === 'en' ? 'en' : 'vi';
       } catch {}
+      root.dataset.theme = ['light', 'dark'].includes(preference)
+        ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').content =
+        root.dataset.theme === 'dark' ? '#0B0E17' : '#F5F6FC';
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Dancing+Script:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    />
+    <link rel="preload" href="/fonts/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/entries/strategic-marketer.tsx"></script>
   </body>
 </html>

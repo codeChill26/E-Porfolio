@@ -4,8 +4,8 @@ import type { Theme } from '../types/portfolio';
 
 const STORAGE_KEY = 'phil-theme';
 const THEME_COLORS: Record<Theme, string> = {
-  dark: '#0a0a0e',
-  light: '#f4f6fc',
+  dark: '#0B0E17',
+  light: '#F5F6FC',
 };
 
 type DocumentWithViewTransition = Document & {
@@ -16,12 +16,7 @@ type DocumentWithViewTransition = Document & {
 };
 
 function readInitialTheme(): Theme {
-  if (document.documentElement.dataset.theme === 'light') return 'light';
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 }
 
 function applyThemeToDocument(theme: Theme) {
@@ -38,10 +33,26 @@ export function useTheme() {
     applyThemeToDocument(theme);
   }, [theme]);
 
+  const explicitChoice = useRef(false);
+  useEffect(() => {
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      if (explicitChoice.current) return;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'dark' || saved === 'light') return;
+      } catch { /* Storage is optional. */ }
+      setTheme(system.matches ? 'dark' : 'light');
+    };
+    system.addEventListener('change', sync);
+    return () => system.removeEventListener('change', sync);
+  }, []);
+
   const toggleTheme = useCallback(
     async (triggerEl: HTMLElement | null) => {
       const next: Theme = theme === 'dark' ? 'light' : 'dark';
       const commit = () => {
+        explicitChoice.current = true;
         flushSync(() => setTheme(next));
         applyThemeToDocument(next);
         try {
@@ -80,7 +91,7 @@ export function useTheme() {
             clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
           },
           {
-            duration: 630,
+            duration: 350,
             easing: 'cubic-bezier(.25,.75,.2,1)',
             pseudoElement: '::view-transition-new(root)',
           },
