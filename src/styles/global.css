@@ -828,15 +828,14 @@ html.switching body {
 @media (max-width: 720px) {
   .hero-inner {
     min-height: auto;
-    padding-block: 0 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    padding-block: calc(min(23vw, 142px) + 12px) 10px;
+    grid-template-columns: 51% 49%;
+    align-items: start;
   }
 
   .hero-word {
-    top: 11px;
-    height: clamp(110px, 40vw, 260px);
+    top: 8px;
+    height: min(24vw, 150px);
   }
 
   .hero-focus {
@@ -844,26 +843,41 @@ html.switching body {
   }
 
   .portrait-collage {
-    order: 0;
-    position: relative;
-    inset: auto;
-    align-self: center;
-    width: min(86%, 330px);
-    margin: 12px 0 -16px;
+    /* Grow upward over the wordmark while keeping the shoulders above the role. */
+    grid-area: 1 / 2 / 3 / 3;
+    inset: auto -12px 0 auto;
+    width: calc(100% + 20px);
+    height: 146%;
+  }
+
+  .hero-portrait {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% top;
+    mask-image: linear-gradient(#000 57%, #000d 76%, transparent),
+      linear-gradient(to right, transparent, #000 9%, #000 94%, transparent);
+    mask-composite: intersect;
   }
 
   .hero-copy {
-    order: 1;
-    width: 100%;
-    padding: 0;
+    display: contents;
+  }
+
+  .hero-copy > *, .hero-meta {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .hero-copy .greeting {
+    grid-area: 1 / 1;
   }
 
   .hero h1 {
-    font-size: clamp(4rem, 19vw, 6rem);
+    grid-area: 2 / 1;
+    font-size: min(16vw, 6.5rem);
   }
 
   .hero-meta {
-    order: 2;
     position: static;
     margin-top: 25px;
     align-items: start;
@@ -1346,15 +1360,13 @@ h4, h5, h6 { font-size: 1rem; line-height: 1.4; }
   .section h2 { margin-bottom: .35em; }
 }
 @media (max-width: 720px) {
-  .hero-copy .greeting { rotate: -4deg; font-size: 1.8rem; margin-bottom: 4px; }
+  .hero-copy .greeting { rotate: -4deg; font-size: min(6.4vw, 2rem); margin-bottom: 4px; }
   .hero-copy .role { font-size: .8rem; letter-spacing: .025em; margin-bottom: .45rem; }
   .hero-description { max-width: 44ch; margin-top: 0; line-height: 1.45; }
   .hero-description strong { font-size: 1rem; }
   .hero-copy .buttons { margin-top: 1rem; }
-  .hero-copy .btn { padding-inline: 12px; font-size: .88rem; }
+  .hero-copy .btn { padding-inline: clamp(6px, 10vw - 24px, 12px); font-size: .88rem; }
   .hero-meta { margin-top: 18px; padding-block: 10px 0; }
-  .hero-word { height: 31vw; }
-  .hero-inner { padding-bottom: 10px; }
   .expertise, .case-sections { grid-template-columns: 1fr; }
   .case { padding-block: 32px; }
   .questions summary { gap: .7rem; grid-template-columns: 26px 1fr 22px; }
